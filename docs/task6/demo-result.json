@@ -1,0 +1,384 @@
+{
+  "generated_at": "2026-11-30T10:39:32.783818+00:00",
+  "framework": "langgraph",
+  "framework_version": "1.2.24",
+  "scenario": {
+    "scene_id": "mobile-path-synthetic-001",
+    "workspace": [
+      -3,
+      3,
+      -3,
+      3
+    ],
+    "robot_radius": 0.2,
+    "max_speed": 1.5,
+    "start": [
+      -2,
+      0
+    ],
+    "goal": [
+      2,
+      0
+    ],
+    "obstacles": [
+      {
+        "center": [
+          0,
+          0
+        ],
+        "radius": 0.75
+      }
+    ],
+    "candidates": [
+      {
+        "id": "shortcut",
+        "points": [
+          {
+            "x": -2,
+            "y": 0,
+            "t": 0
+          },
+          {
+            "x": 2,
+            "y": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "id": "detour",
+        "points": [
+          {
+            "x": -2,
+            "y": 0,
+            "t": 0
+          },
+          {
+            "x": -2,
+            "y": 2,
+            "t": 1
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "t": 2
+          },
+          {
+            "x": 2,
+            "y": 0,
+            "t": 3
+          }
+        ]
+      },
+      {
+        "id": "outside",
+        "points": [
+          {
+            "x": -2,
+            "y": 0,
+            "t": 0
+          },
+          {
+            "x": -2,
+            "y": 4,
+            "t": 3
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "t": 6
+          },
+          {
+            "x": 2,
+            "y": 0,
+            "t": 9
+          }
+        ]
+      }
+    ]
+  },
+  "status": "approved",
+  "scene_id": "mobile-path-synthetic-001",
+  "selected_candidate": {
+    "id": "detour",
+    "points": [
+      {
+        "x": -2,
+        "y": 0,
+        "t": 0.0
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "t": 1.3466666666666667
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "t": 4.04
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "t": 5.386666666666667
+      }
+    ]
+  },
+  "final_verification": {
+    "candidate_id": "detour",
+    "passed": true,
+    "violations": [],
+    "max_speed_observed": 1.4851485148514851,
+    "duration": 5.386666666666667,
+    "length": 8.0
+  },
+  "model_decisions": 2,
+  "last_feedback": "所有本例检查通过。",
+  "scope": "合成二维圆形机器人、静态圆障碍、直线段插值与速度上限检查；未连接真实硬件。",
+  "trace": [
+    {
+      "node": "load",
+      "scene_id": "mobile-path-synthetic-001"
+    },
+    {
+      "node": "assess",
+      "evaluations": [
+        {
+          "candidate_id": "shortcut",
+          "passed": false,
+          "violations": [
+            {
+              "code": "collision",
+              "segment": 0,
+              "detail": "segment contacts inflated obstacle 0"
+            },
+            {
+              "code": "speed",
+              "segment": 0,
+              "detail": "speed 4 exceeds 1.5"
+            }
+          ],
+          "max_speed_observed": 4.0,
+          "duration": 1.0,
+          "length": 4.0
+        },
+        {
+          "candidate_id": "detour",
+          "passed": false,
+          "violations": [
+            {
+              "code": "speed",
+              "segment": 0,
+              "detail": "speed 2 exceeds 1.5"
+            },
+            {
+              "code": "speed",
+              "segment": 1,
+              "detail": "speed 4 exceeds 1.5"
+            },
+            {
+              "code": "speed",
+              "segment": 2,
+              "detail": "speed 2 exceeds 1.5"
+            }
+          ],
+          "max_speed_observed": 4.0,
+          "duration": 3.0,
+          "length": 8.0
+        },
+        {
+          "candidate_id": "outside",
+          "passed": false,
+          "violations": [
+            {
+              "code": "workspace",
+              "segment": 0,
+              "detail": "robot footprint extends outside the workspace"
+            },
+            {
+              "code": "workspace",
+              "segment": 1,
+              "detail": "robot footprint extends outside the workspace"
+            },
+            {
+              "code": "workspace",
+              "segment": 2,
+              "detail": "robot footprint extends outside the workspace"
+            }
+          ],
+          "max_speed_observed": 1.3333333333333333,
+          "duration": 9.0,
+          "length": 12.0
+        }
+      ]
+    },
+    {
+      "node": "plan",
+      "decision": {
+        "action": "retime",
+        "candidate_id": "detour",
+        "reason": "仅存在速度超限违规，无碰撞或 workspace 问题，可修正。"
+      }
+    },
+    {
+      "node": "apply",
+      "action": "retime",
+      "candidate_id": "detour",
+      "before": {
+        "id": "detour",
+        "points": [
+          {
+            "x": -2,
+            "y": 0,
+            "t": 0
+          },
+          {
+            "x": -2,
+            "y": 2,
+            "t": 1
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "t": 2
+          },
+          {
+            "x": 2,
+            "y": 0,
+            "t": 3
+          }
+        ]
+      },
+      "after": {
+        "id": "detour",
+        "points": [
+          {
+            "x": -2,
+            "y": 0,
+            "t": 0.0
+          },
+          {
+            "x": -2,
+            "y": 2,
+            "t": 1.3466666666666667
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "t": 4.04
+          },
+          {
+            "x": 2,
+            "y": 0,
+            "t": 5.386666666666667
+          }
+        ]
+      }
+    },
+    {
+      "node": "assess",
+      "evaluations": [
+        {
+          "candidate_id": "shortcut",
+          "passed": false,
+          "violations": [
+            {
+              "code": "collision",
+              "segment": 0,
+              "detail": "segment contacts inflated obstacle 0"
+            },
+            {
+              "code": "speed",
+              "segment": 0,
+              "detail": "speed 4 exceeds 1.5"
+            }
+          ],
+          "max_speed_observed": 4.0,
+          "duration": 1.0,
+          "length": 4.0
+        },
+        {
+          "candidate_id": "detour",
+          "passed": true,
+          "violations": [],
+          "max_speed_observed": 1.4851485148514851,
+          "duration": 5.386666666666667,
+          "length": 8.0
+        },
+        {
+          "candidate_id": "outside",
+          "passed": false,
+          "violations": [
+            {
+              "code": "workspace",
+              "segment": 0,
+              "detail": "robot footprint extends outside the workspace"
+            },
+            {
+              "code": "workspace",
+              "segment": 1,
+              "detail": "robot footprint extends outside the workspace"
+            },
+            {
+              "code": "workspace",
+              "segment": 2,
+              "detail": "robot footprint extends outside the workspace"
+            }
+          ],
+          "max_speed_observed": 1.3333333333333333,
+          "duration": 9.0,
+          "length": 12.0
+        }
+      ]
+    },
+    {
+      "node": "plan",
+      "decision": {
+        "action": "accept",
+        "candidate_id": "detour",
+        "reason": "该候选已通过所有确定性检查，无违规记录。"
+      }
+    },
+    {
+      "node": "apply",
+      "action": "accept",
+      "candidate_id": "detour",
+      "verification": {
+        "candidate_id": "detour",
+        "passed": true,
+        "violations": [],
+        "max_speed_observed": 1.4851485148514851,
+        "duration": 5.386666666666667,
+        "length": 8.0
+      }
+    },
+    {
+      "node": "report",
+      "status": "approved"
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "local_ollama",
+      "output_protocol": "native_tool_call_and_pydantic_validation",
+      "model": "qwen3.5:4b",
+      "elapsed_seconds": 0.594,
+      "prompt_eval_count": 955,
+      "eval_count": 68,
+      "done_reason": "stop"
+    },
+    {
+      "provider": "local_ollama",
+      "output_protocol": "native_tool_call_and_pydantic_validation",
+      "model": "qwen3.5:4b",
+      "elapsed_seconds": 0.518,
+      "prompt_eval_count": 922,
+      "eval_count": 62,
+      "done_reason": "stop"
+    }
+  ],
+  "checkpoint_count": 10,
+  "checkpoint_storage": "InMemorySaver, process-local only",
+  "graph_next": [],
+  "graph_finished": true
+}

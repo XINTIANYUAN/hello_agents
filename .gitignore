@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 .task5-runtime/
 .task5-local/
+.task6-local/

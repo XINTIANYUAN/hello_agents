@@ -1,0 +1,16 @@
+[understand] {"intent": "查询 LangGraph StateGraph 中如何通过条件边（conditional edges）构建循环结构，并获取官方文档链接", "search_query": "LangGraph StateGraph conditional edges cycles official documentation"}
+[search] {"provider": "tavily", "attempted": true, "status": "ok", "include_domains": ["docs.langchain.com", "reference.langchain.com"], "max_results": 3, "search_depth": "basic", "result_count": 3, "request_id": "f7164853-208c-4cab-b766-ac6a50e93ab1", "provider_response_time": 0.0, "usage": {"credits": 1}, "elapsed_seconds": 0.391}
+[answer] 在 LangGraph StateGraph 中，条件边（add_conditional_edges）通过指定多个目标节点形成循环：当某个节点执行后，根据返回结果动态选择下一个节点。若该节点再次被选中，即构成循环。END 出口用于定义流程终止点，确保循环结束后能正常结束；循环上限通常由用户自定义逻辑控制，防止无限死循环，保障系统稳定性。
+{
+  "status": "success",
+  "node_order": [
+    "understand",
+    "search",
+    "answer"
+  ],
+  "source_urls": [
+    "https://reference.langchain.com/python/langgraph/graph/state/StateGraph",
+    "https://reference.langchain.com/javascript/langchain-langgraph/index/StateGraph"
+  ],
+  "result_file": "docs/task6/tutorial-result.json"
+}

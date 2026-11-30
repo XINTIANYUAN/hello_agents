@@ -1,6 +1,6 @@
 # Hello-Agents 入门实践
 
-Datawhale《从零开始构建智能体》的前五章实践。第一章用模型和工具搭建旅行助手。第二章通过 ELIZA 对照规则匹配、代词转换和会话记忆。第三章部署轻量模型并比较生成参数和提示。第四章实现 ReAct、Plan-and-Solve 和 Reflection 循环。第五章在本机 n8n 搭建带知识检索、计算器和持久化记忆的学习助手。
+Datawhale《从零开始构建智能体》的前六章实践。第一章用模型和工具搭建旅行助手。第二章通过 ELIZA 对照规则匹配、代词转换和会话记忆。第三章部署轻量模型并比较生成参数和提示。第四章实现 ReAct、Plan-and-Solve 和 Reflection 循环。第五章在本机 n8n 搭建带知识检索、计算器和持久化记忆的学习助手。第六章用 LangGraph 完成合成二维轨迹审核与时间修正循环。
 
 ## 第一章安装和运行
 
@@ -73,7 +73,26 @@ ReAct 使用本机模型、Tavily 搜索和 arXiv 页面。Plan-and-Solve 运行
 
 首次在其他机器部署时，需要安装对应运行时、建立本机凭证和服务配置，再按[学习笔记](docs/task5/learning-notes.md)导入。仓库不包含模型权重、数据库、密码和安装目录。
 
+## 第六章 LangGraph 框架实践
+
+沿用现有 Python 虚拟环境，增加本章固定版本的依赖。已有本机 Ollama 和 `qwen3.5:4b` 模型可直接复用。
+
+```bash
+.venv/bin/python -m pip install -r code/chapter6/requirements.txt
+.venv/bin/python code/chapter6/Demo.py
+.venv/bin/python -m unittest discover -s code/chapter6 -p 'test_*.py' -v
+```
+
+原创 demo 使用合成二维路径，实际经过检查、模型决策、时间修正、复检和报告。结果默认写入 `docs/task6/demo-result.json`。同目录 `tutorial_reference.py` 复现教材的三步问答，额外需要根目录 `.env` 中已有的 `TAVILY_API_KEY`。两者的模型调用、运行范围及踩坑说明见[Task6 学习笔记](docs/task6/learning-notes.md)。
+
 ## 学习记录
+
+### Task6 · 第六章 框架应用开发实践
+
+- [学习心得](docs/task6/reflections.md) · [课程内容反馈](docs/task6/course-feedback.md)
+- [操作过程、踩坑与学习笔记](docs/task6/learning-notes.md) · [六道习题解答](docs/task6/exercises.md) · [视频画面学习记录](docs/task6/video-study.md)
+- [原创 demo 截图](docs/task6/demo-terminal.jpg) · [真实模型执行结果](docs/task6/demo-result.json) · [教程三步问答结果](docs/task6/tutorial-result.json)
+
 
 ### Task5 · 第五章 基于低代码平台的智能体搭建
 
@@ -123,3 +142,5 @@ ReAct 使用本机模型、Tavily 搜索和 arXiv 页面。Plan-and-Solve 运行
 课程材料可在线阅读。[课程仓库](https://github.com/datawhalechina/hello-agents) · [在线阅读](https://datawhalechina.github.io/hello-agents/#/) · [国内加速](https://hello-agents.datawhale.cc/) · [Extra07 环境配置](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra07-%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE.md)
 
 `code/chapter5/task5-agent.json` 为依据第五章 n8n 案例重新搭建的本地学习工作流，将邮件输入改为手动合成输入、回复改为草稿，将内存知识库和聊天记忆替换为 Qdrant 与 Redis，并复用本机 Ollama。`knowledge.json` 是依据课程与本次任务要求整理的三条学习资料，配套脚本用于本机服务启动和知识索引。课程改编与学习材料继续沿用 CC BY-NC-SA 4.0；n8n、Redis、Qdrant 和模型自身许可见各自发布页面。[第五章原文与案例](https://github.com/datawhalechina/hello-agents/tree/2eb1c7547018b519b85cb57acf5533f12d65bf8e/docs/chapter5)
+
+`code/chapter6/tutorial_reference.py` 根据同一上游第 6.5.2 节三步问答案例适配，保留图的三个阶段，改用本机模型并保留原始问题。`Demo.py`、`trajectory.py`、合成场景和测试为本次原创框架练习，使用静态圆障碍与速度规则验证反馈循环；源码和中文材料沿用本仓库 CC BY-NC-SA 4.0。LangGraph 及其依赖自身许可见各项目发布页。[第六章课程来源](https://github.com/datawhalechina/hello-agents/tree/2eb1c7547018b519b85cb57acf5533f12d65bf8e/docs/chapter6)

@@ -1,0 +1,31 @@
+test_explicit_rejection_terminates (test_demo.GraphBoundaryTests.test_explicit_rejection_terminates) ... ok
+test_feedback_allows_recovery_before_acceptance (test_demo.GraphBoundaryTests.test_feedback_allows_recovery_before_acceptance) ... ok
+test_global_rejection_cannot_ignore_repairable_candidate (test_demo.GraphBoundaryTests.test_global_rejection_cannot_ignore_repairable_candidate) ... ok
+test_invalid_action_does_not_escape_schema (test_demo.GraphBoundaryTests.test_invalid_action_does_not_escape_schema) ... ok
+test_model_cannot_accept_colliding_path (test_demo.GraphBoundaryTests.test_model_cannot_accept_colliding_path) ... ok
+test_retime_cannot_fix_spatial_collision (test_demo.GraphBoundaryTests.test_retime_cannot_fix_spatial_collision) ... ok
+test_unknown_candidate_never_accepted (test_demo.GraphBoundaryTests.test_unknown_candidate_never_accepted) ... ok
+test_arguments_cannot_override_action_or_add_fields (test_local_model.LocalModelBoundaryTests.test_arguments_cannot_override_action_or_add_fields) ... ok
+test_malformed_tool_call_containers_are_rejected (test_local_model.LocalModelBoundaryTests.test_malformed_tool_call_containers_are_rejected) ... ok
+test_missing_arguments_are_rejected (test_local_model.LocalModelBoundaryTests.test_missing_arguments_are_rejected) ... ok
+test_missing_or_multiple_tool_calls_are_rejected (test_local_model.LocalModelBoundaryTests.test_missing_or_multiple_tool_calls_are_rejected) ... ok
+test_null_or_nonobject_message_becomes_model_error (test_local_model.LocalModelBoundaryTests.test_null_or_nonobject_message_becomes_model_error) ... ok
+test_unknown_tool_name_is_rejected (test_local_model.LocalModelBoundaryTests.test_unknown_tool_name_is_rejected) ... ok
+test_valid_native_call_uses_schema_and_returns_metadata (test_local_model.LocalModelBoundaryTests.test_valid_native_call_uses_schema_and_returns_metadata) ... ok
+test_continuous_segment_collision_between_safe_waypoints (test_trajectory.TrajectoryTests.test_continuous_segment_collision_between_safe_waypoints) ... ok
+test_duplicate_ids_and_nonascending_times_are_invalid (test_trajectory.TrajectoryTests.test_duplicate_ids_and_nonascending_times_are_invalid) ... ok
+test_mismatched_endpoints_are_reported (test_trajectory.TrajectoryTests.test_mismatched_endpoints_are_reported) ... ok
+test_rejects_malformed_keys_shapes_and_limits (test_trajectory.TrajectoryTests.test_rejects_malformed_keys_shapes_and_limits) ... ok
+test_rejects_nonfinite_values_and_booleans (test_trajectory.TrajectoryTests.test_rejects_nonfinite_values_and_booleans) ... ok
+test_retiming_does_not_remove_geometric_collisions (test_trajectory.TrajectoryTests.test_retiming_does_not_remove_geometric_collisions) ... ok
+test_retiming_passes_without_mutating_inputs_or_geometry (test_trajectory.TrajectoryTests.test_retiming_passes_without_mutating_inputs_or_geometry) ... ok
+test_retiming_preserves_existing_long_durations (test_trajectory.TrajectoryTests.test_retiming_preserves_existing_long_durations) ... ok
+test_stationary_segment_has_zero_length_and_speed (test_trajectory.TrajectoryTests.test_stationary_segment_has_zero_length_and_speed) ... ok
+test_supplied_candidates_have_distinct_failure_causes (test_trajectory.TrajectoryTests.test_supplied_candidates_have_distinct_failure_causes) ... ok
+test_tangent_contact_is_collision_but_positive_gap_is_clear (test_trajectory.TrajectoryTests.test_tangent_contact_is_collision_but_positive_gap_is_clear) ... ok
+test_workspace_checks_the_robot_footprint (test_trajectory.TrajectoryTests.test_workspace_checks_the_robot_footprint) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.025s
+
+OK

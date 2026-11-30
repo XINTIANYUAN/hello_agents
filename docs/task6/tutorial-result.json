@@ -1,0 +1,129 @@
+{
+  "status": "success",
+  "run_at": "2026-11-30T18:38:16.762935+08:00",
+  "tutorial_source": "https://github.com/datawhalechina/hello-agents/blob/2eb1c7547018b519b85cb57acf5533f12d65bf8e/docs/chapter6/第六章%20框架开发实践.md",
+  "adaptations": [
+    "本机 Ollama 结构化模型",
+    "官方文档域名检索限制",
+    "原始问题与意图/搜索词分离"
+  ],
+  "versions": {
+    "langgraph": "1.2.24",
+    "tavily-python": "0.8.5",
+    "pydantic": "2.14.3"
+  },
+  "original_query": "LangGraph StateGraph 条件边怎样形成循环？请给出官方文档入口。",
+  "intent": "查询 LangGraph StateGraph 中如何通过条件边（conditional edges）构建循环结构，并获取官方文档链接",
+  "search_query": "LangGraph StateGraph conditional edges cycles official documentation",
+  "search_results": [
+    {
+      "url": "https://reference.langchain.com/python/langgraph/graph/state/StateGraph",
+      "title": "StateGraph | langgraph | LangChain Reference",
+      "content_excerpt_sha256": "72795588fe5ef7200e2bf43a9d276cdf5653675399a2942d9501a4d538e62c55",
+      "excerpt_characters": 400
+    },
+    {
+      "url": "https://reference.langchain.com/javascript/langchain-langgraph/index/StateGraph",
+      "title": "StateGraph | @langchain/langgraph | LangChain Reference",
+      "content_excerpt_sha256": "106ccf2650ed04eed748892bdb24f8dab34c68d05f4f39cb363e9e0af1443e8d",
+      "excerpt_characters": 400
+    },
+    {
+      "url": "https://reference.langchain.com/javascript/classes/_langchain_langgraph.index.StateGraph.html",
+      "title": "StateGraph | @langchain/langgraph | LangChain Reference",
+      "content_excerpt_sha256": "087b0ed1f98e7bfec734cd4c0df549db509a7657ff2166ffcbb05e3b441b6055",
+      "excerpt_characters": 400
+    }
+  ],
+  "search_metadata": {
+    "provider": "tavily",
+    "attempted": true,
+    "status": "ok",
+    "include_domains": [
+      "docs.langchain.com",
+      "reference.langchain.com"
+    ],
+    "max_results": 3,
+    "search_depth": "basic",
+    "result_count": 3,
+    "request_id": "f7164853-208c-4cab-b766-ac6a50e93ab1",
+    "provider_response_time": 0.0,
+    "usage": {
+      "credits": 1
+    },
+    "elapsed_seconds": 0.391
+  },
+  "answer": "在 LangGraph StateGraph 中，条件边（add_conditional_edges）通过指定多个目标节点形成循环：当某个节点执行后，根据返回结果动态选择下一个节点。若该节点再次被选中，即构成循环。END 出口用于定义流程终止点，确保循环结束后能正常结束；循环上限通常由用户自定义逻辑控制，防止无限死循环，保障系统稳定性。",
+  "source_urls": [
+    "https://reference.langchain.com/python/langgraph/graph/state/StateGraph",
+    "https://reference.langchain.com/javascript/langchain-langgraph/index/StateGraph"
+  ],
+  "node_order": [
+    "understand",
+    "search",
+    "answer"
+  ],
+  "trace": [
+    {
+      "node": "understand",
+      "output": {
+        "intent": "查询 LangGraph StateGraph 中如何通过条件边（conditional edges）构建循环结构，并获取官方文档链接",
+        "search_query": "LangGraph StateGraph conditional edges cycles official documentation"
+      },
+      "model_call": {
+        "provider": "local_ollama",
+        "output_protocol": "native_tool_call_and_pydantic_validation",
+        "model": "qwen3.5:4b",
+        "elapsed_seconds": 0.551,
+        "prompt_eval_count": 360,
+        "eval_count": 68,
+        "done_reason": "stop"
+      }
+    },
+    {
+      "node": "search",
+      "metadata": {
+        "provider": "tavily",
+        "attempted": true,
+        "status": "ok",
+        "include_domains": [
+          "docs.langchain.com",
+          "reference.langchain.com"
+        ],
+        "max_results": 3,
+        "search_depth": "basic",
+        "result_count": 3,
+        "request_id": "f7164853-208c-4cab-b766-ac6a50e93ab1",
+        "provider_response_time": 0.0,
+        "usage": {
+          "credits": 1
+        },
+        "elapsed_seconds": 0.391
+      },
+      "result_urls": [
+        "https://reference.langchain.com/python/langgraph/graph/state/StateGraph",
+        "https://reference.langchain.com/javascript/langchain-langgraph/index/StateGraph",
+        "https://reference.langchain.com/javascript/classes/_langchain_langgraph.index.StateGraph.html"
+      ]
+    },
+    {
+      "node": "answer",
+      "model_call": {
+        "provider": "local_ollama",
+        "output_protocol": "native_tool_call_and_pydantic_validation",
+        "model": "qwen3.5:4b",
+        "elapsed_seconds": 1.162,
+        "prompt_eval_count": 911,
+        "eval_count": 153,
+        "done_reason": "stop"
+      }
+    }
+  ],
+  "checkpointer": {
+    "type": "InMemorySaver",
+    "storage": "process_memory",
+    "snapshots": 5,
+    "next_nodes": [],
+    "message_count": 4
+  }
+}

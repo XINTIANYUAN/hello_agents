@@ -1,0 +1,38 @@
+{
+  "scene_id": "mobile-path-synthetic-001",
+  "workspace": [-3, 3, -3, 3],
+  "robot_radius": 0.2,
+  "max_speed": 1.5,
+  "start": [-2, 0],
+  "goal": [2, 0],
+  "obstacles": [
+    {"center": [0, 0], "radius": 0.75}
+  ],
+  "candidates": [
+    {
+      "id": "shortcut",
+      "points": [
+        {"x": -2, "y": 0, "t": 0},
+        {"x": 2, "y": 0, "t": 1}
+      ]
+    },
+    {
+      "id": "detour",
+      "points": [
+        {"x": -2, "y": 0, "t": 0},
+        {"x": -2, "y": 2, "t": 1},
+        {"x": 2, "y": 2, "t": 2},
+        {"x": 2, "y": 0, "t": 3}
+      ]
+    },
+    {
+      "id": "outside",
+      "points": [
+        {"x": -2, "y": 0, "t": 0},
+        {"x": -2, "y": 4, "t": 3},
+        {"x": 2, "y": 4, "t": 6},
+        {"x": 2, "y": 0, "t": 9}
+      ]
+    }
+  ]
+}

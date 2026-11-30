@@ -1,0 +1,55 @@
+{
+  "checked_on": "2026-11-30",
+  "baseline": "v1.5",
+  "python_version": "Python 3.11.17",
+  "prior_task_files_compared": 22,
+  "modified_prior_task_files": [],
+  "existing_package_count": 24,
+  "changed_existing_packages": {},
+  "added_packages": {
+    "langgraph": "1.2.24",
+    "langchain-core": "1.8.5",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-prebuilt": "1.1.3",
+    "langgraph-sdk": "0.4.14",
+    "xxhash": "4.1.0",
+    "jsonpatch": "1.48",
+    "langchain-protocol": "0.0.22",
+    "langsmith": "0.16.3",
+    "orjson": "3.13.0",
+    "ormsgpack": "1.13.1",
+    "packaging": "26.4",
+    "PyYAML": "6.0.4",
+    "tenacity": "9.2.1",
+    "uuid_utils": "0.20.0",
+    "websockets": "17.4",
+    "distro": "1.9.0",
+    "jsonpointer": "3.12",
+    "requests-toolbelt": "1.0.0",
+    "zstandard": "0.25.0"
+  },
+  "pip_check": "No broken requirements found.",
+  "task5_service_health": {
+    "ready": true,
+    "services": [
+      {
+        "name": "redis",
+        "url": "redis://127.0.0.1:6385",
+        "healthy": true,
+        "action": "reused"
+      },
+      {
+        "name": "qdrant",
+        "url": "http://127.0.0.1:6335",
+        "healthy": true,
+        "action": "reused"
+      },
+      {
+        "name": "n8n",
+        "url": "http://127.0.0.1:5685",
+        "healthy": true,
+        "action": "reused"
+      }
+    ]
+  }
+}

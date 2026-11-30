@@ -1,0 +1,12 @@
+Task6 | LangGraph 原创数字孪生轨迹审核 | local Ollama
+[load] {"node": "load", "scene_id": "mobile-path-synthetic-001"}
+[assess] {"shortcut": ["collision", "speed"], "detour": ["speed"], "outside": ["workspace"]}
+[plan] {"action": "retime", "candidate_id": "detour", "reason": "仅存在速度超限违规，无碰撞或 workspace 问题，可修正。"}
+[apply] {"action": "retime", "candidate_id": "detour", "old_duration": 3, "new_duration": 5.386666666666667}
+[assess] {"shortcut": ["collision", "speed"], "detour": [], "outside": ["workspace"]}
+[plan] {"action": "accept", "candidate_id": "detour", "reason": "该候选已通过所有确定性检查，无违规记录。"}
+[apply] {"node": "apply", "action": "accept", "candidate_id": "detour", "verification": {"candidate_id": "detour", "passed": true, "violations": [], "max_speed_observed": 1.4851485148514851, "duration": 5.386666666666667, "length": 8.0}}
+[report] {"node": "report", "status": "approved"}
+PASS | candidate=detour | max_speed=1.485149 | duration=5.386667
+END | checkpoints=10 | report=/Users/xintianyuan/project/hello-agents/docs/task6/demo-result.json
+exit_code=0
